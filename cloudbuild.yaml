@@ -1,0 +1,15 @@
+steps:
+    # Install
+  - name: 'gcr.io/cloud-builders/npm'
+    args: ['install']
+    # Test currently skipped
+    # - name: 'gcr.io/cloud-builders/npm'
+    #args: ['run', 'test']
+    # Build prod npm run build-prod & build dev npm run build-dev
+  - name: 'gcr.io/cloud-builders/npm'
+    args: ['run', '${_BUILD_COMMAND}']
+    # Copy build folder to the public bucket
+  - name: 'gcr.io/cloud-builders/gsutil'
+    args: ['-m', 'cp', '-r', '-z', '-c', './dist/.', '${_BUCKET_NAME}']
+    #- name: 'gcr.io/cloud-builders/npm'
+    #args: ['start']
